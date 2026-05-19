@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NICOLAS</title>
+</head>
+<body>
+  <h1>botafogo campeão da libertadores de 2024</h1>
+  <h6>luiz henrique</h6>
+  <p>Pré-Libertadores (2ª e 3ª Fases): Eliminou o Aurora-BOL (1x1, 5x0) e o Red Bull Bragantino (2x1, 1x1).
+Fase de Grupos: Começou com duas derrotas (Junior Barranquilla e LDU), mas reagiu e se classificou em segundo no grupo, vencendo jogos decisivos em casa (LDU, Universitario).
+Oitavas de Final:o Palmeiras (2x1 em casa e empate 2x2 no Allianz Parque o Palmeiras (2x1 em casa e empate 2x2 no Allianz Parque).<br>
+Quartas de Final: Superou o São Paulo nos pênaltis &lt;após dois empates (0x0 no Rio, 1x1 no Morumbi).
+Semifinais: <em>o Peñarol-URU por 5 a 0 no Rio e perdeu por 3x1 no Uruguai.</em> o Peñarol-URU por 5 a 0 no Rio e perdeu por 3x1 no Uruguai.
+Final: Venceu o Atlético-MG por 3 a 1 no Monumental de Núñez, em Buenos Aires, com gols de Luiz Henrique, Alex Telles e Júnior Santos, mesmo com um jogador a menos desde o início do jogo. 
+</p> 
+<hr>
+<div class="minha imagem">
+<img src="https://monitordomercado.com.br/wp-content/uploads/2024/12/54175786730_e5cb1a5377_o-1.jpg "alt="1 a 0 no psg"widt="300"height="500">
+</div>
+<a href="https://www.botafogo.com.br/historia">clique aqui para ver o melhor time do mundo</a>
+<ol>
+  <li>botafogo</li>
+  <li>melhor</li>
+  <li>time do mundo</li>
+</ol>
+<form id="meuFormulario">
+  <input type="text" id="nicolas" placeholder="nicolas">
+</form>
+  <label>DIARIO DE UM CAFAJESTE</label>
+  <label>nome</label>
+<input type="text" name="negot"placeholder="digite seu nome aqui">
+<button type=" submit">enviar</button>
+</form>
+<img id="minhalampada" src="https://www.w3schools.com/js/pic_bulboff.gif" width="100">
+<br><br>
+<button onclick="ligar()">ligar </button>
+<button onclick="desligar()">desligar </button>
+<hr>
+<h3>Área de Controle: Atualizar ou Apagar</h3>
+
+<label>Quem você quer alterar/apagar?</label>
+<input type="text" id="nomeBusca" placeholder="Digite o nome exato (Ex: João)">
+
+<br><br>
+
+<label>Se for atualizar, qual a NOVA comida?</label>
+<input type="text" id="comidaAtualizada" placeholder="Nova comida">
+
+<br><br>
+<div class="caixa">
+    <h3>1. Fazer um Novo Pedido (POST)</h3>
+    
+    <label>Seu Nome:</label><br>
+    <input type="text" id="campoNome" placeholder="Ex: João"><br>
+    
+    <label>Comida Favorita:</label><br>
+    <input type="text" id="campoComida" placeholder="Ex: Pizza"><br>
+    
+    <button onclick="fazerPedido()">Salvar no Banco (POST)</button>
+  </div>
+<button onclick="atualizarPedido()">Atualizar (PATCH)</button>
+<button onclick="apagarPedido()">Apagar (DELETE)</button>
+<script>
+  function fazerPedido() {
+      let nomeDigitado = document.getElementById("campoNome").value;
+      let comidaDigitada = document.getElementById("campoComida").value;
+
+      fetch('https://sheetdb.io/api/v1/fqgoikvtp50ey', {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          nome: nomeDigitado, 
+          comida: comidaDigitada 
+        })
+      })
+      .then(resposta => {
+        alert("Sucesso! (POST concluído - Verifique a Planilha)");
+        // Limpa os campos após enviar
+        document.getElementById("campoNome").value = "";
+        document.getElementById("campoComida").value = "";
+      });
+    }
+  function atualizarPedido() {
+  // 1. Pegamos quem queremos mudar e qual a comida nova
+  let nome = document.getElementById("nomeBusca").value;
+  let comidaNova = document.getElementById("comidaAtualizada").value;
+  
+  // 2. Colocamos o nome direto na URL para o SheetDB achar a linha!
+  let url = `https://sheetdb.io/api/v1/fqgoikvtp50ey/nome/${nome}`;
+  
+  // 3. Arrumamos a bandeja do garçom com a nova comida
+  let dadosNovos = {
+    comida: comidaNova
+  };
+
+  // 4. Chamamos o garçom passando o método PATCH
+  fetch(url, {
+    method: "PATCH", 
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dadosNovos) // O corpo da mensagem escondido
+  })
+  .then(resposta => {
+    alert("Prato atualizado com sucesso!");
+  });
+}
+
+function apagarPedido() {
+  // 1. Pegamos o nome de quem queremos apagar da planilha
+  let nome = document.getElementById("nomeBusca").value;
+  
+  // 2. O link exato apontando para a pessoa
+  let url = `https://sheetdb.io/api/v1/fqgoikvtp50ey/nome/${nome}`;
+
+  // 3. Chamamos o garçom e apenas gritamos: DELETE!
+  fetch(url, {
+    method: "DELETE"
+  })
+  .then(resposta => {
+    alert("Pedido cancelado e apagado da planilha!");
+  });
+}
+  var form = document.getElementById('meuFormulario');
+  
+  form.addEventListener("submit", e => {
+    e.preventDefault(); // Impede a página de recarregar
+    
+    // Fazendo o POST (Enviando o pedido para o garçom)
+    fetch('https://sheetdb.io/api/v1/fqgoikvtp50ey', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        "nome": document.getElementById("nomeAluno").value,
+        "comida": document.getElementById("comidaAlvo").value
+      })
+    })
+    .then(response => response.json())
+    .then(dados => {
+        alert("Sucesso! Olhe a sua planilha agora!");
+    });
+  });
+  var form = document.getElementById('meuFormulario');
+  
+  form.addEventListener("submit", e => {
+    e.preventDefault(); // Impede a página de recarregar
+    
+    // Fazendo o POST (Enviando o pedido para o garçom)
+    fetch('https://sheetdb.io/api/v1/fqgoikvtp50ey', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        "nome": document.getElementById("nomeAluno").value,
+        "comida": document.getElementById("comidaAlvo").value
+      })
+    })
+    .then(response => response.json())
+    .then(dados => {
+        alert("Sucesso! Olhe a sua planilha agora!");
+    });
+  });
+  function ligar(){
+    document.getElementById("minhalampada").src="https://www.w3schools.com/js/pic_bulbon.gif"
+  }
+  function desligar(){
+    document.getElementById("minhalampada").src="https://www.w3schools.com/js/pic_bulboff.gif";
+  }
+</script>
+</html>
